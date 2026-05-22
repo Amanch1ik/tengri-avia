@@ -1,0 +1,23 @@
+﻿# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Office lock-файлы (WPS / MS Word)
+~$*
+
+# Документы курсовой не храним в репо (они в Downloads)
+*.docx
+*.doc
+*.pdf
+
+# Временные скрипты-генераторы
+_*.py
+_*.txt

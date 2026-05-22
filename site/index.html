@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tengri Avia — Авиакомпания Кыргызстана | Полёты по всему миру</title>
+  <meta name="description" content="Tengri Avia — национальная авиакомпания Кыргызстана. Прямые рейсы из Бишкека в 10+ городов мира. Бронируйте билеты онлайн.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Навигация ===== -->
+  <nav class="navbar navbar-expand-lg navbar-tengri">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+        <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span>
+        <span>Tengri<span class="brand-text-accent">Avia</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="flights.html"><i class="bi bi-search me-1"></i> Рейсы</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html"><i class="bi bi-ticket-perforated me-1"></i> Бронирование</a></li>
+          <li class="nav-item"><a class="nav-link" href="fleet.html"><i class="bi bi-airplane-engines me-1"></i> Наш парк</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i> Войти</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-tengri" href="register.html">Регистрация</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#dde7f2" stop-opacity="0.75"/>
+      </linearGradient>
+    </defs>
+    <symbol id="icon-cloud" viewBox="0 0 220 80" preserveAspectRatio="xMidYMid meet">
+      <path d="M30,65 C18,65 14,50 25,45 C18,32 32,22 45,28 C50,14 75,12 82,25 C92,12 115,14 122,28 C140,18 165,22 165,38 C178,38 188,50 180,60 C188,70 175,72 165,67 L30,67 Z"
+            fill="url(#cloudGrad)" stroke="rgba(255,255,255,0.6)" stroke-width="0.5"/>
+    </symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet">
+      <path d="M22 16v-2l-8.5-5V3.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5V9L2 14v2l8.5-2.5V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-5.5L22 16z"
+            fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-image-bg"></div>
+    <svg class="cloud cloud-1" aria-hidden="true"><use href="#icon-cloud"/></svg>
+    <svg class="cloud cloud-2" aria-hidden="true"><use href="#icon-cloud"/></svg>
+    <svg class="cloud cloud-3" aria-hidden="true"><use href="#icon-cloud"/></svg>
+    <svg class="cloud cloud-4" aria-hidden="true"><use href="#icon-cloud"/></svg>
+    <svg class="cloud cloud-5" aria-hidden="true"><use href="#icon-cloud"/></svg>
+    <svg class="cloud cloud-6" aria-hidden="true"><use href="#icon-cloud"/></svg>
+
+    <!-- Фоновые самолёты пролетают на разных высотах -->
+    <div class="bg-skyscape" aria-hidden="true">
+      <div class="bg-plane bg-plane-1"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+      <div class="bg-plane bg-plane-2"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+      <div class="bg-plane bg-plane-3"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+      <div class="bg-plane bg-plane-4"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+      <div class="bg-plane bg-plane-5"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+    </div>
+
+    <div class="hero-plane"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+
+    <div class="container hero-content">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark mb-3 px-3 py-2" style="font-size:.85rem; letter-spacing:.08em;"><i class="bi bi-star-fill me-1"></i> №1 АВИАКОМПАНИЯ КЫРГЫЗСТАНА</span>
+          <h1>Открой небо <span class="accent">Кыргызстана</span><br>и весь мир</h1>
+          <p class="lead">Прямые рейсы из Бишкека в 10+ городов мира. Современный парк, лучшие цены и сервис с душой Тянь-Шаня.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#search" class="btn btn-sun btn-lg pulse-btn"><i class="bi bi-ticket-perforated-fill me-2"></i>Найти билет</a>
+            <a href="fleet.html" class="btn btn-outline-light btn-lg" data-fly-plane><i class="bi bi-airplane-engines me-2"></i>Наш флот</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="num" data-counter="450000">0</span>
+              <span class="lbl">Пассажиров в год</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num" data-counter="32">0</span>
+              <span class="lbl">Направления</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num" data-counter="18">0</span>
+              <span class="lbl">Самолётов</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num" data-counter="15">0</span>
+              <span class="lbl">Лет в небе</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Форма поиска билетов ===== -->
+  <div class="container" id="search">
+    <div class="search-card reveal">
+      <ul class="nav nav-pills mb-3">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-round"><i class="bi bi-arrow-left-right me-1"></i> Туда и обратно</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-one"><i class="bi bi-arrow-right me-1"></i> В одну сторону</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab-round">
+          <form data-search-form="main">
+            <div class="row g-3 align-items-end">
+              <div class="col-lg-3 col-md-6">
+                <label class="form-label">Откуда</label>
+                <select class="form-select" data-cities data-from="main" data-preselect="FRU" data-placeholder="Город отправления" required></select>
+              </div>
+              <div class="col-lg-auto d-none d-lg-flex justify-content-center pb-1">
+                <button type="button" class="swap-btn" data-swap="main" title="Поменять"><i class="bi bi-arrow-left-right"></i></button>
+              </div>
+              <div class="col-lg-3 col-md-6">
+                <label class="form-label">Куда</label>
+                <select class="form-select" data-cities data-to="main" data-placeholder="Город прибытия" required></select>
+              </div>
+              <div class="col-lg-2 col-md-6">
+                <label class="form-label">Туда</label>
+                <input type="date" class="form-control" data-date="main" required>
+              </div>
+              <div class="col-lg-2 col-md-6">
+                <label class="form-label">Обратно</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-lg-1 col-md-6">
+                <label class="form-label">Пассажиры</label>
+                <select class="form-select">
+                  <option>1</option><option>2</option><option>3</option><option>4</option>
+                </select>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-12 d-grid d-md-flex justify-content-md-end">
+                <button type="submit" class="btn btn-tengri btn-lg px-4"><i class="bi bi-search me-2"></i>Найти рейсы</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="tab-pane fade" id="tab-one">
+          <form data-search-form="one">
+            <div class="row g-3 align-items-end">
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label">Откуда</label>
+                <select class="form-select" data-cities data-from="one" data-preselect="FRU"></select>
+              </div>
+              <div class="col-lg-4 col-md-6">
+                <label class="form-label">Куда</label>
+                <select class="form-select" data-cities data-to="one"></select>
+              </div>
+              <div class="col-lg-2 col-md-6">
+                <label class="form-label">Дата</label>
+                <input type="date" class="form-control" data-date="one">
+              </div>
+              <div class="col-lg-2 col-md-6 d-grid">
+                <button type="submit" class="btn btn-tengri"><i class="bi bi-search me-2"></i>Найти</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Популярные направления ===== -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Куда летим</span>
+        <h2>Популярные направления</h2>
+        <p>Прямые рейсы из аэропорта «Манас» (Бишкек) в города ближнего и дальнего зарубежья</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=OSS" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D1%81_%D0%B4%D1%80%D0%BE%D0%BD%D0%B0.jpg/1280px-%D0%A1%D1%83%D0%BB%D0%B0%D0%B9%D0%BC%D0%B0%D0%BD-%D0%A2%D0%BE%D0%BE_%D1%81_%D0%B4%D1%80%D0%BE%D0%BD%D0%B0.jpg" alt="Сулайман-Тоо — Ош, Кыргызстан" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/kg.png" alt="Флаг Кыргызстана" loading="lazy" onerror="this.style.display='none'"> Кыргызстан</span>
+              <div class="info">
+                <div class="country">Внутренний рейс</div>
+                <div class="city">Ош</div>
+                <span class="price">от 4 200 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=IKU" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1551189783-e226306fd8a1?auto=format&fit=crop&w=900&q=80" alt="Озеро Иссык-Куль — Кыргызстан" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/kg.png" alt="Флаг Кыргызстана" loading="lazy" onerror="this.style.display='none'"> Кыргызстан</span>
+              <div class="info">
+                <div class="country">Курортное направление</div>
+                <div class="city">Иссык-Куль</div>
+                <span class="price">от 3 800 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=ICN" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1651836170569-8458c314a841?auto=format&fit=crop&w=900&q=80" alt="Сеул — N Seoul Tower, Южная Корея" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/kr.png" alt="Флаг Южной Кореи" loading="lazy" onerror="this.style.display='none'"> Южная Корея</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Сеул</div>
+                <span class="price">от 35 400 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=LHR" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80" alt="Лондон — Великобритания" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/gb.png" alt="Флаг Великобритании" loading="lazy"> Великобритания</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Лондон</div>
+                <span class="price">от 52 400 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=IST" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=80" alt="Стамбул — Турция" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/tr.png" alt="Флаг Турции" loading="lazy"> Турция</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Стамбул</div>
+                <span class="price">от 28 700 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=DXB" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Дубай — ОАЭ" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/ae.png" alt="Флаг ОАЭ" loading="lazy"> ОАЭ</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Дубай</div>
+                <span class="price">от 31 200 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=PEK" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=900&q=80" alt="Пекин — Китай" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/cn.png" alt="Флаг Китая" loading="lazy"> Китай</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Пекин</div>
+                <span class="price">от 26 500 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 reveal">
+          <a href="flights.html?from=FRU&to=BKK" class="text-decoration-none">
+            <div class="destination-card">
+              <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=80" alt="Бангкок — Таиланд" loading="lazy" onerror="this.style.display='none'">
+              <span class="badge-flag"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/th.png" alt="Флаг Таиланда" loading="lazy"> Таиланд</span>
+              <div class="info">
+                <div class="country">Международный</div>
+                <div class="city">Бангкок</div>
+                <span class="price">от 38 900 сом</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Преимущества ===== -->
+  <section style="background: linear-gradient(180deg, #fff, var(--color-bg));">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Почему мы</span>
+        <h2>Tengri Avia — это надёжно</h2>
+        <p>Современная авиакомпания с кыргызскими корнями и мировыми стандартами</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+            <h5>Безопасность</h5>
+            <p>Безаварийная статистика с 2010 года. Сертификация IOSA и национальный класс безопасности.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
+            <h5>Пунктуальность</h5>
+            <p>96% рейсов вылетают по расписанию. Отслеживание в реальном времени в личном кабинете.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-airplane-engines"></i></div>
+            <h5>Комфорт</h5>
+            <p>Новый парк Boeing 737 MAX, Airbus A320neo и Embraer 190. Бизнес-класс с лежачими креслами.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-cup-hot-fill"></i></div>
+            <h5>Кыргызская кухня</h5>
+            <p>На борту — настоящие бешбармак, манты, плов и боорсоки. Ощути дом ещё в небе.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-gift-fill"></i></div>
+            <h5>Tengri Miles</h5>
+            <p>Программа лояльности: накапливай мили, меняй на бесплатные билеты и апгрейды.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-phone-fill"></i></div>
+            <h5>Онлайн-сервис</h5>
+            <p>Регистрация, выбор места, выписка билета — за 60 секунд через сайт или приложение.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-credit-card-2-front-fill"></i></div>
+            <h5>Удобная оплата</h5>
+            <p>Visa, MasterCard, Элкарт, MBank, Optima. Рассрочка 0-0-12 от Демир-банка.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="bi bi-headset"></i></div>
+            <h5>Поддержка 24/7</h5>
+            <p>Кол-центр в Бишкеке на трёх языках: кыргызском, русском и английском.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Горячие предложения (адаптация Product Card) ===== -->
+  <section style="background: #f3f4f6;">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow"><i class="bi bi-fire me-1"></i> Горячие предложения</span>
+        <h2>Лучшие тарифы недели</h2>
+        <p>Наведи курсор на карточку — увидишь варианты класса и услуги. Цены действуют до конца месяца.</p>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Стамбул -->
+        <div class="col-lg-4 col-md-6 reveal d-flex justify-content-center">
+          <div class="offer-card" data-watermark="ISTANBUL" style="--offer-color: #C8102E;">
+            <span class="price-badge"><small>от</small> 28 700 с</span>
+            <div class="offer-imgBx">
+              <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" aria-label="Самолёт TA-601 в Стамбул">
+                <defs>
+                  <linearGradient id="bodyA" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e9eef5"/><stop offset="100%" stop-color="#bdc5d2"/>
+                  </linearGradient>
+                  <linearGradient id="stripeA" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#FFD100"/>
+                  </linearGradient>
+                  <radialGradient id="winA" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#7fc9ff"/><stop offset="70%" stop-color="#1E90FF"/><stop offset="100%" stop-color="#0B5FA8"/>
+                  </radialGradient>
+                </defs>
+                <path d="M 60 130 L 0 100 L 20 145 L 60 145 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.2"/>
+                <path d="M 50 130 L 30 25 L 95 25 L 110 130 Z" fill="url(#stripeA)" stroke="#7a8290" stroke-width="1.4"/>
+                <text x="62" y="78" fill="#fff" font-family="Manrope,sans-serif" font-weight="900" font-size="22">TA</text>
+                <path d="M 350 165 L 220 250 L 280 260 L 470 180 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.5"/>
+                <ellipse cx="320" cy="220" rx="34" ry="20" fill="#2c333d" stroke="#1a1f27"/>
+                <ellipse cx="305" cy="220" rx="9" ry="13" fill="#0d1117"/>
+                <path d="M 80 130 Q 80 100 130 95 L 680 92 Q 760 95 790 130 Q 760 165 680 168 L 130 165 Q 80 160 80 130 Z" fill="url(#bodyA)" stroke="#9aa3b0" stroke-width="1.8"/>
+                <path d="M 130 132 L 720 132" stroke="#0A1F44" stroke-width="2.2" opacity="0.85"/>
+                <rect x="130" y="138" width="600" height="4" fill="url(#stripeA)" opacity="0.9"/>
+                <g fill="url(#winA)" stroke="#0A1F44" stroke-width="0.8">
+                  <circle cx="170" cy="118" r="5"/><circle cx="210" cy="118" r="5"/><circle cx="250" cy="118" r="5"/><circle cx="290" cy="118" r="5"/>
+                  <circle cx="330" cy="118" r="5"/><circle cx="370" cy="118" r="5"/><circle cx="410" cy="118" r="5"/><circle cx="450" cy="118" r="5"/>
+                  <circle cx="490" cy="118" r="5"/><circle cx="530" cy="118" r="5"/><circle cx="570" cy="118" r="5"/><circle cx="610" cy="118" r="5"/>
+                  <circle cx="650" cy="118" r="5"/>
+                </g>
+                <path d="M 740 105 Q 770 110 790 130 Q 770 150 740 155 L 715 145 L 715 115 Z" fill="#0A1F44"/>
+                <path d="M 735 115 Q 750 117 765 130 Q 750 143 735 145 Z" fill="url(#winA)" opacity="0.95"/>
+                <text x="490" y="108" fill="#0A1F44" font-family="Manrope,sans-serif" font-weight="900" font-size="14" letter-spacing="2">TENGRI AVIA</text>
+              </svg>
+            </div>
+            <div class="offer-content">
+              <h3>Стамбул</h3>
+              <div class="subtitle">TA-601 · 5ч 45м · ежедневно</div>
+              <div class="offer-options cls">
+                <span class="lbl">Класс:</span>
+                <span>Эконом</span><span>Бизнес</span>
+              </div>
+              <div class="offer-options svc">
+                <span class="lbl">Услуги:</span>
+                <i class="bi bi-suitcase-lg-fill" title="Багаж 23 кг"></i>
+                <i class="bi bi-cup-hot-fill" title="Питание на борту"></i>
+                <i class="bi bi-wifi" title="Wi-Fi"></i>
+                <i class="bi bi-tv-fill" title="Медиасистема"></i>
+              </div>
+              <a href="booking.html?flight=TA-601" class="offer-cta">Забронировать <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Дубай -->
+        <div class="col-lg-4 col-md-6 reveal d-flex justify-content-center">
+          <div class="offer-card" data-watermark="DUBAI" style="--offer-color: #FFA800;">
+            <span class="price-badge"><small>от</small> 31 200 с</span>
+            <div class="offer-imgBx">
+              <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" aria-label="Airbus A320 — рейс в Дубай">
+                <defs>
+                  <linearGradient id="bodyB" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e9eef5"/><stop offset="100%" stop-color="#bdc5d2"/>
+                  </linearGradient>
+                  <linearGradient id="stripeB" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#FFD100"/>
+                  </linearGradient>
+                  <radialGradient id="winB" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#7fc9ff"/><stop offset="70%" stop-color="#1E90FF"/><stop offset="100%" stop-color="#0B5FA8"/>
+                  </radialGradient>
+                </defs>
+                <path d="M 60 130 L 0 100 L 20 145 L 60 145 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.2"/>
+                <path d="M 50 130 L 30 25 L 95 25 L 110 130 Z" fill="url(#stripeB)" stroke="#7a8290" stroke-width="1.4"/>
+                <text x="62" y="78" fill="#fff" font-family="Manrope,sans-serif" font-weight="900" font-size="22">TA</text>
+                <path d="M 350 165 L 220 250 L 280 260 L 470 180 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.5"/>
+                <ellipse cx="320" cy="220" rx="34" ry="20" fill="#2c333d" stroke="#1a1f27"/>
+                <ellipse cx="305" cy="220" rx="9" ry="13" fill="#0d1117"/>
+                <path d="M 80 130 Q 80 100 130 95 L 680 92 Q 760 95 790 130 Q 760 165 680 168 L 130 165 Q 80 160 80 130 Z" fill="url(#bodyB)" stroke="#9aa3b0" stroke-width="1.8"/>
+                <path d="M 130 132 L 720 132" stroke="#0A1F44" stroke-width="2.2" opacity="0.85"/>
+                <rect x="130" y="138" width="600" height="4" fill="url(#stripeB)" opacity="0.9"/>
+                <g fill="url(#winB)" stroke="#0A1F44" stroke-width="0.8">
+                  <circle cx="170" cy="118" r="5"/><circle cx="210" cy="118" r="5"/><circle cx="250" cy="118" r="5"/><circle cx="290" cy="118" r="5"/>
+                  <circle cx="330" cy="118" r="5"/><circle cx="370" cy="118" r="5"/><circle cx="410" cy="118" r="5"/><circle cx="450" cy="118" r="5"/>
+                  <circle cx="490" cy="118" r="5"/><circle cx="530" cy="118" r="5"/><circle cx="570" cy="118" r="5"/><circle cx="610" cy="118" r="5"/>
+                  <circle cx="650" cy="118" r="5"/>
+                </g>
+                <path d="M 740 105 Q 770 110 790 130 Q 770 150 740 155 L 715 145 L 715 115 Z" fill="#0A1F44"/>
+                <path d="M 735 115 Q 750 117 765 130 Q 750 143 735 145 Z" fill="url(#winB)" opacity="0.95"/>
+                <text x="490" y="108" fill="#0A1F44" font-family="Manrope,sans-serif" font-weight="900" font-size="14" letter-spacing="2">TENGRI AVIA</text>
+              </svg>
+            </div>
+            <div class="offer-content">
+              <h3>Дубай</h3>
+              <div class="subtitle">TA-710 · 4ч 45м · 4 раза в неделю</div>
+              <div class="offer-options cls">
+                <span class="lbl">Класс:</span>
+                <span>Эконом</span><span>Бизнес</span>
+              </div>
+              <div class="offer-options svc">
+                <span class="lbl">Услуги:</span>
+                <i class="bi bi-suitcase-lg-fill" title="Багаж 23 кг"></i>
+                <i class="bi bi-cup-hot-fill" title="Питание на борту"></i>
+                <i class="bi bi-wifi" title="Wi-Fi"></i>
+                <i class="bi bi-music-note-beamed" title="Развлечения"></i>
+              </div>
+              <a href="booking.html?flight=TA-710" class="offer-cta">Забронировать <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сеул -->
+        <div class="col-lg-4 col-md-6 reveal d-flex justify-content-center">
+          <div class="offer-card" data-watermark="SEOUL" style="--offer-color: #1E90FF;">
+            <span class="price-badge"><small>от</small> 35 400 с</span>
+            <div class="offer-imgBx">
+              <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" aria-label="Boeing — рейс в Москву">
+                <defs>
+                  <linearGradient id="bodyC" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e9eef5"/><stop offset="100%" stop-color="#bdc5d2"/>
+                  </linearGradient>
+                  <linearGradient id="stripeC" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#C8102E"/><stop offset="100%" stop-color="#FFD100"/>
+                  </linearGradient>
+                  <radialGradient id="winC" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#7fc9ff"/><stop offset="70%" stop-color="#1E90FF"/><stop offset="100%" stop-color="#0B5FA8"/>
+                  </radialGradient>
+                </defs>
+                <path d="M 60 130 L 0 100 L 20 145 L 60 145 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.2"/>
+                <path d="M 50 130 L 30 25 L 95 25 L 110 130 Z" fill="url(#stripeC)" stroke="#7a8290" stroke-width="1.4"/>
+                <text x="62" y="78" fill="#fff" font-family="Manrope,sans-serif" font-weight="900" font-size="22">TA</text>
+                <path d="M 350 165 L 220 250 L 280 260 L 470 180 Z" fill="#c2cad6" stroke="#7a8290" stroke-width="1.5"/>
+                <ellipse cx="320" cy="220" rx="34" ry="20" fill="#2c333d" stroke="#1a1f27"/>
+                <ellipse cx="305" cy="220" rx="9" ry="13" fill="#0d1117"/>
+                <path d="M 80 130 Q 80 100 130 95 L 680 92 Q 760 95 790 130 Q 760 165 680 168 L 130 165 Q 80 160 80 130 Z" fill="url(#bodyC)" stroke="#9aa3b0" stroke-width="1.8"/>
+                <path d="M 130 132 L 720 132" stroke="#0A1F44" stroke-width="2.2" opacity="0.85"/>
+                <rect x="130" y="138" width="600" height="4" fill="url(#stripeC)" opacity="0.9"/>
+                <g fill="url(#winC)" stroke="#0A1F44" stroke-width="0.8">
+                  <circle cx="170" cy="118" r="5"/><circle cx="210" cy="118" r="5"/><circle cx="250" cy="118" r="5"/><circle cx="290" cy="118" r="5"/>
+                  <circle cx="330" cy="118" r="5"/><circle cx="370" cy="118" r="5"/><circle cx="410" cy="118" r="5"/><circle cx="450" cy="118" r="5"/>
+                  <circle cx="490" cy="118" r="5"/><circle cx="530" cy="118" r="5"/><circle cx="570" cy="118" r="5"/><circle cx="610" cy="118" r="5"/>
+                  <circle cx="650" cy="118" r="5"/>
+                </g>
+                <path d="M 740 105 Q 770 110 790 130 Q 770 150 740 155 L 715 145 L 715 115 Z" fill="#0A1F44"/>
+                <path d="M 735 115 Q 750 117 765 130 Q 750 143 735 145 Z" fill="url(#winC)" opacity="0.95"/>
+                <text x="490" y="108" fill="#0A1F44" font-family="Manrope,sans-serif" font-weight="900" font-size="14" letter-spacing="2">TENGRI AVIA</text>
+              </svg>
+            </div>
+            <div class="offer-content">
+              <h3>Сеул</h3>
+              <div class="subtitle">TA-820 · 6ч 35м · ежедневно</div>
+              <div class="offer-options cls">
+                <span class="lbl">Класс:</span>
+                <span>Эконом</span><span>Бизнес</span>
+              </div>
+              <div class="offer-options svc">
+                <span class="lbl">Услуги:</span>
+                <i class="bi bi-suitcase-lg-fill" title="Багаж 23 кг"></i>
+                <i class="bi bi-cup-hot-fill" title="Питание на борту"></i>
+                <i class="bi bi-wifi" title="Wi-Fi"></i>
+                <i class="bi bi-power" title="Розетки 220V"></i>
+              </div>
+              <a href="booking.html?flight=TA-820" class="offer-cta">Забронировать <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Showcase с большим SVG-самолётом ===== -->
+  <section>
+    <div class="container">
+      <div class="plane-showcase reveal" id="planeShowcase">
+        <div class="stars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Облака внутри showcase -->
+        <svg class="cloud cloud-1" style="top:12%; left:-12%;" aria-hidden="true"><use href="#icon-cloud"/></svg>
+        <svg class="cloud cloud-2" style="top:55%; left:-18%;" aria-hidden="true"><use href="#icon-cloud"/></svg>
+        <svg class="cloud cloud-6" style="top:78%; left:-8%;" aria-hidden="true"><use href="#icon-cloud"/></svg>
+
+        <!-- Маленькие фоновые самолёты позади большого -->
+        <div class="bg-skyscape" aria-hidden="true">
+          <div class="bg-plane bg-plane-1"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+          <div class="bg-plane bg-plane-3"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+          <div class="bg-plane bg-plane-5"><svg viewBox="0 0 24 24"><use href="#icon-plane"/></svg></div>
+        </div>
+
+        <div class="contrail" aria-hidden="true"></div>
+
+        <!-- Большой SVG-самолёт без фона -->
+        <svg class="ps-plane" id="psPlane" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#ffffff"/>
+              <stop offset="55%"  stop-color="#e9eef5"/>
+              <stop offset="100%" stop-color="#c2cad6"/>
+            </linearGradient>
+            <linearGradient id="stripeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#C8102E"/>
+              <stop offset="100%" stop-color="#FFD100"/>
+            </linearGradient>
+            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#dfe5ee"/>
+              <stop offset="100%" stop-color="#9fa9b8"/>
+            </linearGradient>
+            <linearGradient id="engineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%"   stop-color="#5a6573"/>
+              <stop offset="100%" stop-color="#2c333d"/>
+            </linearGradient>
+            <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#7fc9ff"/>
+              <stop offset="70%"  stop-color="#1E90FF"/>
+              <stop offset="100%" stop-color="#0B5FA8"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Заднее крыло (хвостовое горизонтальное стабилизатор) -->
+          <path d="M 60 130 L 0 100 L 20 145 L 60 145 Z" fill="url(#wingGrad)" stroke="#7a8290" stroke-width="1.2" opacity="0.95"/>
+
+          <!-- Вертикальный хвост -->
+          <path d="M 50 130 L 30 25 L 95 25 L 110 130 Z" fill="url(#wingGrad)" stroke="#7a8290" stroke-width="1.4"/>
+          <path d="M 50 130 L 30 25 L 95 25 L 110 130 Z" fill="url(#stripeGrad)" opacity="0.85"/>
+          <text x="62" y="78" fill="#fff" font-family="Manrope, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="-1">TA</text>
+
+          <!-- Основное крыло (нижнее) -->
+          <path d="M 350 165 L 220 250 L 280 260 L 470 180 Z" fill="url(#wingGrad)" stroke="#7a8290" stroke-width="1.5"/>
+          <!-- Подсветка крыла -->
+          <path d="M 360 168 L 300 240 L 320 245 L 470 184 Z" fill="#ffffff" opacity="0.18"/>
+
+          <!-- Двигатель -->
+          <ellipse cx="320" cy="220" rx="34" ry="20" fill="url(#engineGrad)"/>
+          <ellipse cx="320" cy="220" rx="34" ry="20" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
+          <ellipse cx="305" cy="220" rx="9" ry="13" fill="#0d1117"/>
+          <circle cx="305" cy="220" r="5" fill="#2a3340"/>
+
+          <!-- Корпус самолёта (фюзеляж) -->
+          <path d="M 80 130 Q 80 100 130 95 L 680 92 Q 760 95 790 130 Q 760 165 680 168 L 130 165 Q 80 160 80 130 Z"
+                fill="url(#bodyGrad)" stroke="#9aa3b0" stroke-width="1.8"/>
+
+          <!-- Тёмная полоса под окнами -->
+          <path d="M 130 132 L 720 132" stroke="#0A1F44" stroke-width="2.2" opacity="0.85"/>
+
+          <!-- Декоративная цветная полоса (флаг Кыргызстана) -->
+          <rect x="130" y="138" width="600" height="4" fill="url(#stripeGrad)" opacity="0.9"/>
+
+          <!-- Иллюминаторы -->
+          <g fill="url(#windowGlow)" stroke="#0A1F44" stroke-width="0.8">
+            <circle cx="160" cy="118" r="5"/>
+            <circle cx="190" cy="118" r="5"/>
+            <circle cx="220" cy="118" r="5"/>
+            <circle cx="250" cy="118" r="5"/>
+            <circle cx="280" cy="118" r="5"/>
+            <circle cx="310" cy="118" r="5"/>
+            <circle cx="340" cy="118" r="5"/>
+            <circle cx="370" cy="118" r="5"/>
+            <circle cx="400" cy="118" r="5"/>
+            <circle cx="430" cy="118" r="5"/>
+            <circle cx="460" cy="118" r="5"/>
+            <circle cx="490" cy="118" r="5"/>
+            <circle cx="520" cy="118" r="5"/>
+            <circle cx="550" cy="118" r="5"/>
+            <circle cx="580" cy="118" r="5"/>
+            <circle cx="610" cy="118" r="5"/>
+            <circle cx="640" cy="118" r="5"/>
+            <circle cx="670" cy="118" r="5"/>
+          </g>
+
+          <!-- Кабина пилота (нос) -->
+          <path d="M 740 105 Q 770 110 790 130 Q 770 150 740 155 L 715 145 L 715 115 Z" fill="#0A1F44"/>
+          <path d="M 735 115 Q 750 117 765 130 Q 750 143 735 145 Z" fill="url(#windowGlow)" opacity="0.95"/>
+
+          <!-- Логотип Tengri Avia на фюзеляже -->
+          <text x="495" y="108" fill="#0A1F44" font-family="Manrope, Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="2">TENGRI AVIA</text>
+
+          <!-- Блик на верхней части -->
+          <path d="M 110 105 Q 400 85 720 105 Q 400 95 110 105 Z" fill="#ffffff" opacity="0.4"/>
+        </svg>
+
+        <div class="row ps-content">
+          <div class="col-lg-6">
+            <span class="badge bg-warning text-dark mb-3 px-3 py-2"><i class="bi bi-gift-fill me-1"></i> ПРИВЕТСТВЕННЫЙ БОНУС</span>
+            <h2>Зарегистрируйся —<br>получи <span class="accent">1 000 миль</span> в подарок</h2>
+            <p class="lead">1 000 миль = 1 000 сом скидки на следующий билет. Также мгновенный статус Bronze в программе Tengri Miles, бесплатный выбор места и приоритетная посадка.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="register.html" class="btn btn-sun btn-lg pulse-btn">
+                <i class="bi bi-person-plus-fill me-2"></i>Получить мили
+              </a>
+              <a href="#search" class="btn btn-outline-light btn-lg">
+                <i class="bi bi-search me-2"></i>Найти билет
+              </a>
+            </div>
+            <div class="ps-stats">
+              <div class="ps-stat">
+                <span class="v">1000</span>
+                <span class="l">миль за регистрацию</span>
+              </div>
+              <div class="ps-stat">
+                <span class="v">−15%</span>
+                <span class="l">на первый рейс</span>
+              </div>
+              <div class="ps-stat">
+                <span class="v">24/7</span>
+                <span class="l">поддержка</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Запустить "взлёт" самолёта при появлении секции в viewport
+    document.addEventListener('DOMContentLoaded', () => {
+      const showcase = document.getElementById('planeShowcase');
+      const plane = document.getElementById('psPlane');
+      if (!showcase || !plane || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            plane.classList.add('takeoff');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      io.observe(showcase);
+    });
+  </script>
+
+  <!-- ===== Отзывы ===== -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h2>Что говорят пассажиры</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3" style="width:54px;height:54px;border-radius:50%;background:var(--gradient-flag);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">ЭМ</div>
+              <div>
+                <strong>Эржан Молдожанов</strong><br>
+                <small class="text-muted">Бишкек → Стамбул</small>
+              </div>
+            </div>
+            <div class="text-warning mb-2">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="mb-0">«Летел в Стамбул впервые этой компанией — приятный экипаж на кыргызском языке, вкусный плов на борту и пунктуальный вылет. Однозначно рекомендую!»</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3" style="width:54px;height:54px;border-radius:50%;background:var(--gradient-sun);color:var(--color-night);display:flex;align-items:center;justify-content:center;font-weight:800;">НЖ</div>
+              <div>
+                <strong>Нурлан Жунусов</strong><br>
+                <small class="text-muted">Бишкек → Сеул</small>
+              </div>
+            </div>
+            <div class="text-warning mb-2">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="mb-0">«Часто летаю по работе. Цены адекватные, регистрация онлайн за 2 минуты, мили накапливаются быстро. В прошлый раз поменял на бесплатный билет до Бангкока.»</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <div class="d-flex align-items-center mb-3">
+              <div class="me-3" style="width:54px;height:54px;border-radius:50%;background:var(--gradient-hero);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">ЖА</div>
+              <div>
+                <strong>Жылдыз Асанбекова</strong><br>
+                <small class="text-muted">Бишкек → Дубай</small>
+              </div>
+            </div>
+            <div class="text-warning mb-2">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="mb-0">«Удобный сайт, всё интуитивно. Особенно понравилось, что можно выбрать место в самолёте заранее. Бортпроводники приветливые, чувствуется кыргызский сервис.»</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Футер ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="brand-logo mb-3" style="color:#fff;">
+            <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span>
+            <span>Tengri<span class="brand-text-accent">Avia</span></span>
+          </div>
+          <p style="color: rgba(255,255,255,0.7); max-width: 320px;">Национальная авиакомпания Кыргызстана. Соединяем сердца, города и культуры с 2010 года.</p>
+          <div class="social-icons mt-3">
+            <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" title="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="#" title="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Компания</h6>
+          <a href="fleet.html">О нас</a>
+          <a href="fleet.html">Наш парк</a>
+          <a href="#">Карьера</a>
+          <a href="#">Новости</a>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6>Услуги</h6>
+          <a href="flights.html">Расписание</a>
+          <a href="booking.html">Бронирование</a>
+          <a href="#">Регистрация на рейс</a>
+          <a href="#">Tengri Miles</a>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6>Контакты</h6>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom:.4rem;">
+            <i class="bi bi-geo-alt-fill me-2"></i> г. Бишкек, ул. Чуй 145, Манас Аэропорт
+          </p>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom:.4rem;">
+            <i class="bi bi-telephone-fill me-2"></i> +996 (312) 99-00-99
+          </p>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom:.4rem;">
+            <i class="bi bi-phone-fill me-2"></i> +996 500 412 357 (WhatsApp)
+          </p>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom:.4rem;">
+            <i class="bi bi-envelope-fill me-2"></i> info@tengriavia.kg
+          </p>
+          <p style="color: rgba(255,255,255,0.7); margin-bottom:.4rem;">
+            <i class="bi bi-clock-fill me-2"></i> Кол-центр: круглосуточно
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Tengri Avia. Все права защищены.</div>
+        <div>Лицензия ГА КР № АВ-2025-08 · Кыргызская Республика</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

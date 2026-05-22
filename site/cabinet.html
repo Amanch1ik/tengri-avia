@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Tengri Avia</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .miles-card {
+      background: linear-gradient(135deg, #0A1F44 0%, #0B5FA8 100%);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .miles-card::before {
+      content: '';
+      position: absolute;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(255,209,0,0.3), transparent 70%);
+      top: -80px; right: -80px;
+      border-radius: 50%;
+    }
+    .miles-card .status-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--gradient-sun);
+      color: var(--color-night);
+      padding: .3rem 1rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: .85rem;
+    }
+    .miles-card h2 { color: #fff; font-size: 2.6rem; line-height: 1; margin: .5rem 0; }
+    .miles-card .progress-info {
+      display: flex; justify-content: space-between;
+      margin-top: 1.5rem;
+      font-size: .92rem;
+      color: rgba(255,255,255,0.85);
+    }
+    .miles-card .progress {
+      height: 10px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 100px;
+      margin-top: .5rem;
+    }
+    .miles-card .progress-bar {
+      background: var(--gradient-sun);
+    }
+    .pane { display: none; }
+    .pane.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-state .icon { font-size: 4rem; color: var(--color-sky); }
+    .ring-center {
+      margin-top: -110px;
+      position: relative;
+      text-align: center;
+    }
+    .ring-center .pct {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--color-night);
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-tengri">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+        <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span><span>Tengri<span class="brand-text-accent">Avia</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" title="Меню"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="flights.html"><i class="bi bi-search me-1"></i> Рейсы</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html"><i class="bi bi-ticket-perforated me-1"></i> Бронирование</a></li>
+          <li class="nav-item"><a class="nav-link" href="fleet.html"><i class="bi bi-airplane-engines me-1"></i> Наш парк</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link" href="cabinet.html"><i class="bi bi-person-circle me-1"></i> Кабинет</a></li>
+          <li class="nav-item ms-lg-2"><button type="button" class="btn btn-outline-night btn-sm" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i> Выйти</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section style="padding: 2.5rem 0 5rem;">
+    <div class="container">
+      <h2 class="mb-4">Личный кабинет</h2>
+
+      <div class="row g-4">
+        <!-- Боковое меню -->
+        <div class="col-lg-3">
+          <div class="cabinet-sidebar">
+            <div class="user-info">
+              <div class="avatar" id="userAvatar">МЭ</div>
+              <strong id="userName">Молдожанов Эржан</strong>
+              <div class="text-muted small" id="userEmail">erzhan@mail.kg</div>
+              <div class="text-muted small mt-1" id="userPhone"><i class="bi bi-telephone-fill me-1"></i> +996 500 412 357</div>
+              <span class="status-badge mt-2" id="userStatus" style="background: var(--gradient-sun); color: var(--color-night); padding:.3rem .9rem; border-radius:100px; font-weight:700; font-size:.78rem; display:inline-flex; align-items:center; gap:.35rem;">
+                <i class="bi bi-star-fill"></i> Silver
+              </span>
+            </div>
+            <ul class="nav nav-pills flex-column">
+              <li class="nav-item"><a class="nav-link active" href="#" data-tab="dashboard"><i class="bi bi-grid-1x2-fill"></i> Дашборд</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="bookings"><i class="bi bi-ticket-perforated-fill"></i> Мои билеты</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="miles"><i class="bi bi-stars"></i> Tengri Miles</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="profile"><i class="bi bi-person-fill"></i> Профиль</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="documents"><i class="bi bi-file-earmark-text-fill"></i> Документы</a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="settings"><i class="bi bi-gear-fill"></i> Настройки</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="col-lg-9">
+          <!-- Дашборд -->
+          <div class="pane active" data-pane="dashboard">
+            <div class="row g-3 mb-4">
+              <div class="col-md-3 col-6">
+                <div class="dashboard-tile tile-red">
+                  <div class="tile-icon"><i class="bi bi-ticket-perforated-fill"></i></div>
+                  <h6>Брони</h6>
+                  <div class="big-num" id="statBookings">0</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6">
+                <div class="dashboard-tile tile-gold">
+                  <div class="tile-icon"><i class="bi bi-stars"></i></div>
+                  <h6>Мили</h6>
+                  <div class="big-num" id="statMiles">12 450</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6">
+                <div class="dashboard-tile tile-blue">
+                  <div class="tile-icon"><i class="bi bi-airplane-fill"></i></div>
+                  <h6>Полётов</h6>
+                  <div class="big-num">24</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6">
+                <div class="dashboard-tile tile-green">
+                  <div class="tile-icon"><i class="bi bi-globe2"></i></div>
+                  <h6>Стран</h6>
+                  <div class="big-num">8</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <div class="miles-card reveal show">
+                  <div class="status-badge"><i class="bi bi-star-fill"></i> Silver статус</div>
+                  <h2 id="milesBig">12 450</h2>
+                  <div>миль на счету</div>
+                  <div class="progress-info">
+                    <span>До Gold статуса</span>
+                    <strong>2 550 миль</strong>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" style="width: 83%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="dashboard-tile">
+                  <h6 style="color: var(--color-muted);">Прогресс года</h6>
+                  <div class="text-center my-3">
+                    <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160">
+                      <defs>
+                        <linearGradient id="gradientPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#C8102E"/>
+                          <stop offset="100%" stop-color="#FFD100"/>
+                        </linearGradient>
+                      </defs>
+                      <circle class="bg-circle" cx="80" cy="80" r="68"/>
+                      <circle class="fg-circle" cx="80" cy="80" r="68" stroke-dasharray="427" stroke-dashoffset="73"/>
+                    </svg>
+                    <div class="ring-center">
+                      <div class="pct">83%</div>
+                      <div class="small text-muted">до след. статуса</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-5 mb-3"><i class="bi bi-clock-history me-1 text-primary"></i> Последние брони</h5>
+            <div id="recentBookings"></div>
+          </div>
+
+          <!-- Брони -->
+          <div class="pane" data-pane="bookings">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4><i class="bi bi-ticket-perforated-fill me-2 text-primary"></i>Мои билеты</h4>
+              <a href="flights.html" class="btn btn-tengri"><i class="bi bi-plus-lg me-1"></i> Новый билет</a>
+            </div>
+            <div id="allBookings"></div>
+          </div>
+
+          <!-- Мили -->
+          <div class="pane" data-pane="miles">
+            <h4 class="mb-3"><i class="bi bi-stars me-2 text-warning"></i>Программа Tengri Miles</h4>
+            <div class="miles-card mb-4">
+              <div class="row align-items-center">
+                <div class="col-md-7">
+                  <div class="status-badge"><i class="bi bi-star-fill"></i> Silver статус</div>
+                  <h2>12 450 миль</h2>
+                  <p class="mb-0" style="color: rgba(255,255,255,0.85);">Эквивалент скидки 12 450 сом на следующий билет</p>
+                </div>
+                <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                  <button type="button" class="btn btn-sun btn-lg"><i class="bi bi-cash-coin me-1"></i> Потратить мили</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="feature-card">
+                  <div class="feature-icon"><i class="bi bi-award"></i></div>
+                  <h5>Bronze</h5>
+                  <p class="small text-muted mb-0">0 — 5 000 миль<br>+ скидки на провоз багажа</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="feature-card" style="border-color: var(--color-primary);">
+                  <div class="feature-icon"><i class="bi bi-award-fill"></i></div>
+                  <h5>Silver <small class="text-primary">— вы здесь</small></h5>
+                  <p class="small text-muted mb-0">5 000 — 15 000 миль<br>+ выбор места бесплатно</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="feature-card">
+                  <div class="feature-icon"><i class="bi bi-trophy-fill"></i></div>
+                  <h5>Gold</h5>
+                  <p class="small text-muted mb-0">15 000+ миль<br>+ доступ в бизнес-лаунж, апгрейд до бизнеса</p>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4 mb-3"><i class="bi bi-clock-history me-1"></i> История миль</h5>
+            <table class="table table-hover" style="background:#fff; border-radius:var(--radius-md); overflow:hidden;">
+              <thead style="background: var(--color-bg);">
+                <tr><th>Дата</th><th>Описание</th><th class="text-end">Мили</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>15.05.2026</td><td><i class="bi bi-airplane-fill me-1 text-primary"></i> Перелёт FRU → ICN</td><td class="text-end text-success"><strong>+3 540</strong></td></tr>
+                <tr><td>02.04.2026</td><td><i class="bi bi-airplane-fill me-1 text-primary"></i> Перелёт FRU → BKK</td><td class="text-end text-success"><strong>+3 890</strong></td></tr>
+                <tr><td>18.03.2026</td><td><i class="bi bi-airplane-fill me-1 text-primary"></i> Перелёт OSS → FRU</td><td class="text-end text-success"><strong>+420</strong></td></tr>
+                <tr><td>05.02.2026</td><td><i class="bi bi-cash-coin me-1 text-warning"></i> Списание на скидку</td><td class="text-end text-danger"><strong>−1 500</strong></td></tr>
+                <tr><td>20.01.2026</td><td><i class="bi bi-airplane-fill me-1 text-primary"></i> Перелёт FRU → IST</td><td class="text-end text-success"><strong>+2 850</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Профиль -->
+          <div class="pane" data-pane="profile">
+            <h4 class="mb-3"><i class="bi bi-person-vcard me-2 text-primary"></i>Личные данные</h4>
+            <div style="background:#fff; padding:2rem; border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <form id="profileForm">
+                <div class="row g-3">
+                  <div class="col-md-6"><label class="form-label" for="pf-first">Имя</label><input type="text" class="form-control" id="pf-first" value="Эржан" name="firstname"></div>
+                  <div class="col-md-6"><label class="form-label" for="pf-last">Фамилия</label><input type="text" class="form-control" id="pf-last" value="Молдожанов" name="lastname"></div>
+                  <div class="col-md-6"><label class="form-label" for="pf-email"><i class="bi bi-envelope me-1"></i> Email</label><input type="email" class="form-control" id="pf-email" value="erzhan@mail.kg" name="email"></div>
+                  <div class="col-md-6"><label class="form-label" for="pf-phone"><i class="bi bi-telephone me-1"></i> Телефон</label><input type="tel" class="form-control" id="pf-phone" value="+996 500 412 357" name="phone"></div>
+                  <div class="col-md-6"><label class="form-label" for="pf-bdate">Дата рождения</label><input type="date" class="form-control" id="pf-bdate" value="2002-08-15"></div>
+                  <div class="col-md-6"><label class="form-label" for="pf-cit">Гражданство</label>
+                    <select class="form-select" id="pf-cit">
+                      <option selected>Кыргызстан</option>
+                      <option>Казахстан</option>
+                      <option>Россия</option>
+                      <option>Другое</option>
+                    </select>
+                  </div>
+                  <div class="col-12"><label class="form-label" for="pf-addr"><i class="bi bi-geo-alt me-1"></i> Адрес</label><input type="text" class="form-control" id="pf-addr" value="г. Бишкек, ул. Юнусалиева 78, кв. 12"></div>
+                </div>
+                <button type="button" class="btn btn-tengri mt-3" id="saveProfile"><i class="bi bi-check-lg me-1"></i> Сохранить изменения</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Документы -->
+          <div class="pane" data-pane="documents">
+            <h4 class="mb-3"><i class="bi bi-file-earmark-text-fill me-2 text-primary"></i>Мои документы</h4>
+            <div style="background:#fff; padding:2rem; border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="feature-card text-start">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <div class="icon-circle"><i class="bi bi-person-badge-fill"></i></div>
+                      <div>
+                        <strong>ID-карта КР</strong><br>
+                        <small class="text-muted">№ AN 0501234567</small>
+                      </div>
+                    </div>
+                    <div class="small">Действителен до: <strong>15.08.2032</strong></div>
+                    <button type="button" class="btn btn-outline-night btn-sm mt-3"><i class="bi bi-pencil me-1"></i> Редактировать</button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="feature-card text-start">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <div class="icon-circle sky"><i class="bi bi-passport-fill"></i></div>
+                      <div>
+                        <strong>Загранпаспорт</strong><br>
+                        <small class="text-muted">№ AC 1234567</small>
+                      </div>
+                    </div>
+                    <div class="small">Действителен до: <strong>03.11.2029</strong></div>
+                    <button type="button" class="btn btn-outline-night btn-sm mt-3"><i class="bi bi-pencil me-1"></i> Редактировать</button>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-tengri mt-3"><i class="bi bi-plus-lg me-1"></i> Добавить документ</button>
+            </div>
+          </div>
+
+          <!-- Настройки -->
+          <div class="pane" data-pane="settings">
+            <h4 class="mb-3"><i class="bi bi-gear-fill me-2 text-primary"></i>Настройки</h4>
+            <div style="background:#fff; padding:2rem; border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+              <h6><i class="bi bi-bell-fill me-1"></i> Уведомления</h6>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="notif-email" checked>
+                <label class="form-check-label" for="notif-email">Email-уведомления</label>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="notif-sms" checked>
+                <label class="form-check-label" for="notif-sms">SMS о статусе рейса</label>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" id="notif-marketing">
+                <label class="form-check-label" for="notif-marketing">Акции и спецпредложения</label>
+              </div>
+
+              <hr>
+
+              <h6><i class="bi bi-translate me-1"></i> Язык интерфейса</h6>
+              <select class="form-select" style="max-width:280px;" title="Язык">
+                <option>Русский</option>
+                <option>Кыргызча</option>
+                <option>English</option>
+              </select>
+
+              <hr>
+
+              <h6 class="text-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i> Опасная зона</h6>
+              <button type="button" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i> Удалить аккаунт</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>© 2026 Tengri Avia. Все права защищены.</div>
+        <div><i class="bi bi-whatsapp me-1"></i> +996 500 412 357 · Лицензия ГА КР № АВ-2025-08</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = readFromStorage('tengri_user', null);
+      if (user) {
+        document.getElementById('userName').textContent = user.name || 'Молдожанов Эржан';
+        document.getElementById('userEmail').textContent = user.email || 'erzhan@mail.kg';
+        if (user.phone) {
+          document.getElementById('userPhone').innerHTML = '<i class="bi bi-telephone-fill me-1"></i> ' + user.phone;
+        }
+        const parts = (user.name || 'Молдожанов Эржан').split(' ');
+        const initials = parts.length >= 2
+          ? (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase()
+          : parts[0].charAt(0).toUpperCase();
+        document.getElementById('userAvatar').textContent = initials;
+        if (typeof user.miles === 'number') {
+          document.getElementById('statMiles').textContent = user.miles.toLocaleString('ru-RU');
+          document.getElementById('milesBig').textContent = user.miles.toLocaleString('ru-RU');
+        }
+      }
+
+      const bookings = readFromStorage('tengri_bookings', defaultBookings());
+      document.getElementById('statBookings').textContent = bookings.length;
+      renderBookings('recentBookings', bookings.slice(0, 2));
+      renderBookings('allBookings', bookings);
+
+      document.querySelectorAll('.cabinet-sidebar .nav-link').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          document.querySelectorAll('.cabinet-sidebar .nav-link').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          const tab = link.dataset.tab;
+          document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('tengri_user');
+        showToast('До свидания!', 'Вы вышли из аккаунта');
+        setTimeout(() => window.location.href = 'index.html', 800);
+      });
+
+      document.getElementById('saveProfile')?.addEventListener('click', () => {
+        showToast('Сохранено', 'Данные профиля обновлены');
+        launchFlyingPlane();
+      });
+    });
+
+    function defaultBookings() {
+      return [
+        { code:'TA-A8K2P7', flight:'TA-820', from:'FRU', to:'ICN', depart:'23:55', arrive:'11:30', seat:'12A', cls:'Эконом', price:35850, date:'05.06.2026', passenger:'Молдожанов Эржан' },
+        { code:'TA-B3M9X1', flight:'TA-601', from:'FRU', to:'IST', depart:'04:30', arrive:'07:15', seat:'7C',  cls:'Эконом', price:29150, date:'18.06.2026', passenger:'Молдожанов Эржан' },
+        { code:'TA-C4N0R5', flight:'TA-101', from:'FRU', to:'OSS', depart:'06:40', arrive:'07:30', seat:'4B',  cls:'Эконом', price:4650,  date:'02.07.2026', passenger:'Молдожанов Эржан' },
+      ];
+    }
+
+    function renderBookings(targetId, list) {
+      const el = document.getElementById(targetId);
+      if (!list.length) {
+        el.innerHTML = `<div class="empty-state"><div class="icon"><i class="bi bi-ticket-perforated"></i></div><h5 class="mt-3">Пока нет броней</h5><p class="text-muted">Найдите подходящий рейс и забронируйте билет</p><a href="flights.html" class="btn btn-tengri mt-2">Найти рейс</a></div>`;
+        return;
+      }
+      el.innerHTML = list.map(b => `
+        <div class="boarding-pass">
+          <div class="bp-left">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <small class="text-muted">№ брони: <strong>${b.code}</strong></small>
+              <span class="flight-class-badge">${b.cls}</span>
+            </div>
+            <div class="route">
+              <div>
+                <small class="text-muted">${getCity(b.from)}</small>
+                <div class="iata">${b.from}</div>
+                <small class="text-muted">${b.depart}</small>
+              </div>
+              <div class="arrow"><i class="bi bi-airplane-fill"></i></div>
+              <div>
+                <small class="text-muted">${getCity(b.to)}</small>
+                <div class="iata">${b.to}</div>
+                <small class="text-muted">${b.arrive}</small>
+              </div>
+            </div>
+            <div class="meta mt-2">
+              <span><i class="bi bi-calendar3 me-1"></i> <strong>${b.date}</strong></span>
+              <span><i class="bi bi-person me-1"></i> <strong>${b.passenger}</strong></span>
+              <span><i class="bi bi-cash me-1"></i> <strong>${b.price.toLocaleString('ru-RU')} сом</strong></span>
+            </div>
+          </div>
+          <div class="bp-right">
+            <div class="flight-num">${b.flight}</div>
+            <div class="seat">МЕСТО</div>
+            <div class="seat-num">${b.seat}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

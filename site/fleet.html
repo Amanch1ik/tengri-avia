@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наш парк — Tengri Avia</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .page-header {
+      background: var(--gradient-hero);
+      color: #fff;
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1556388158-158ea5ccacbd?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover; background-position: center;
+      opacity: 0.25;
+    }
+    .page-header > .container { position: relative; z-index: 2; }
+    .page-header h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); }
+    .page-header .lead { color: rgba(255,255,255,0.9); max-width: 640px; }
+    .route-line {
+      display: flex; align-items: center; gap: .8rem;
+      padding: .8rem 1rem;
+      background: #fff; border-radius: var(--radius-sm); margin-bottom: .6rem;
+      border: 1px solid var(--color-border);
+      transition: all 0.2s ease;
+    }
+    .route-line:hover { border-color: var(--color-primary); transform: translateX(4px); }
+    .route-line .flag-img { width: 32px; height: 32px; }
+    .route-line .city { font-weight: 700; color: var(--color-night); flex: 1; }
+    .route-line .duration { color: var(--color-muted); font-size: .9rem; }
+    .route-line .price { font-weight: 700; color: var(--color-primary); }
+    .team-photo { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-tengri">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+        <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span><span>Tengri<span class="brand-text-accent">Avia</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" title="Меню"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="flights.html"><i class="bi bi-search me-1"></i> Рейсы</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html"><i class="bi bi-ticket-perforated me-1"></i> Бронирование</a></li>
+          <li class="nav-item"><a class="nav-link" href="fleet.html"><i class="bi bi-airplane-engines me-1"></i> Наш парк</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i> Войти</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-tengri" href="register.html">Регистрация</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="bg-skyscape" aria-hidden="true">
+      <div class="bg-plane bg-plane-1"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-2"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-3"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-4"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-5"><i class="bi bi-airplane-fill"></i></div>
+    </div>
+    <div class="container">
+      <span class="badge bg-warning text-dark mb-3 px-3 py-2"><img class="flag-img sm me-1" src="https://flagcdn.com/w40/kg.png" alt="Флаг Кыргызстана" loading="lazy"> НАЦИОНАЛЬНЫЙ ПЕРЕВОЗЧИК</span>
+      <h1>Современный парк, мировое качество</h1>
+      <p class="lead">18 воздушных судов мировых производителей: Boeing, Airbus и Embraer. Средний возраст самолётов — 4 года.</p>
+    </div>
+  </header>
+
+  <!-- О компании -->
+  <section>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <span class="eyebrow d-inline-block mb-2" style="background:rgba(200,16,46,0.1);color:var(--color-primary);padding:.3rem 1rem;border-radius:100px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;">О компании</span>
+          <h2 class="mb-3">15 лет в небе Тянь-Шаня</h2>
+          <p>Авиакомпания <strong>Tengri Avia</strong> основана в 2010 году в городе Бишкек. За 15 лет работы мы перевезли более 5,2 миллионов пассажиров и стали крупнейшим частным авиаперевозчиком Кыргызской Республики.</p>
+          <p>Базовый аэропорт — <strong>«Манас»</strong> (FRU), Бишкек. Дополнительные хабы: «Ош» (OSS) и «Иссык-Куль» (IKU). Мы выполняем регулярные рейсы по 32 направлениям в 15 странах Европы, Азии и Ближнего Востока.</p>
+          <div class="row g-3 mt-3">
+            <div class="col-6 col-md-3">
+              <div class="dashboard-tile tile-red">
+                <div class="tile-icon"><i class="bi bi-airplane-fill"></i></div>
+                <h6>Парк</h6>
+                <div class="big-num">18</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dashboard-tile tile-blue">
+                <div class="tile-icon"><i class="bi bi-globe2"></i></div>
+                <h6>Направлений</h6>
+                <div class="big-num">32</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dashboard-tile tile-gold">
+                <div class="tile-icon"><i class="bi bi-star-fill"></i></div>
+                <h6>Рейтинг</h6>
+                <div class="big-num">4.8</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="dashboard-tile tile-green">
+                <div class="tile-icon"><i class="bi bi-calendar3"></i></div>
+                <h6>Лет</h6>
+                <div class="big-num">15</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80" alt="Самолёт Tengri Avia" class="img-fluid" loading="lazy" onerror="this.style.display='none'" style="border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Самолёты -->
+  <section style="background: linear-gradient(180deg, #fff, var(--color-bg));">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Воздушные суда</span>
+        <h2>Наш флот</h2>
+        <p>Безопасность подтверждена сертификацией IOSA. Регулярное техническое обслуживание у официальных дилеров.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Boeing 737 MAX -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="aircraft-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1000&q=80" alt="Boeing 737 MAX">
+            </div>
+            <div class="body">
+              <span class="flight-class-badge mb-2 d-inline-block">8 в парке</span>
+              <h4>Boeing 737 MAX 8</h4>
+              <p class="text-muted small mb-3">Среднемагистральный лайнер для дальних рейсов</p>
+              <div class="spec-row"><span class="label"><i class="bi bi-people-fill me-1"></i> Вместимость</span><span class="value">180 пасс.</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-rulers me-1"></i> Дальность</span><span class="value">6 570 км</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-speedometer2 me-1"></i> Крейс. скорость</span><span class="value">842 км/ч</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-star-fill me-1"></i> Бизнес-класс</span><span class="value">12 кресел</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Airbus A320 -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="aircraft-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1569629743817-70d8db6c323b?auto=format&fit=crop&w=1000&q=80" alt="Airbus A320neo">
+            </div>
+            <div class="body">
+              <span class="flight-class-badge mb-2 d-inline-block">6 в парке</span>
+              <h4>Airbus A320neo</h4>
+              <p class="text-muted small mb-3">Экономичный лайнер для региональных и международных рейсов</p>
+              <div class="spec-row"><span class="label"><i class="bi bi-people-fill me-1"></i> Вместимость</span><span class="value">186 пасс.</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-rulers me-1"></i> Дальность</span><span class="value">6 500 км</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-speedometer2 me-1"></i> Крейс. скорость</span><span class="value">833 км/ч</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-star-fill me-1"></i> Бизнес-класс</span><span class="value">10 кресел</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embraer 190 -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="aircraft-card">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1521727857535-28d2047314ac?auto=format&fit=crop&w=1000&q=80" alt="Embraer 190">
+            </div>
+            <div class="body">
+              <span class="flight-class-badge mb-2 d-inline-block">4 в парке</span>
+              <h4>Embraer 190-E2</h4>
+              <p class="text-muted small mb-3">Региональный лайнер для коротких маршрутов внутри страны</p>
+              <div class="spec-row"><span class="label"><i class="bi bi-people-fill me-1"></i> Вместимость</span><span class="value">114 пасс.</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-rulers me-1"></i> Дальность</span><span class="value">5 278 км</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-speedometer2 me-1"></i> Крейс. скорость</span><span class="value">829 км/ч</span></div>
+              <div class="spec-row"><span class="label"><i class="bi bi-star-fill me-1"></i> Бизнес-класс</span><span class="value">8 кресел</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления -->
+  <section>
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">География</span>
+        <h2>Куда мы летаем</h2>
+        <p>Прямые рейсы из Бишкека по 32 направлениям. Удобные стыковки с партнёрами Star Alliance.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <h5 class="mb-3"><img class="flag-img me-2" src="https://flagcdn.com/w40/kg.png" alt="Флаг Кыргызстана" loading="lazy"> Внутренние направления</h5>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kg.png" alt="KG" loading="lazy"><span class="city">Бишкек — Ош</span><span class="duration">50 минут</span><span class="price">4 200 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kg.png" alt="KG" loading="lazy"><span class="city">Бишкек — Иссык-Куль (Тамчы)</span><span class="duration">45 минут</span><span class="price">3 800 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kg.png" alt="KG" loading="lazy"><span class="city">Ош — Иссык-Куль</span><span class="duration">1 ч 10 м</span><span class="price">4 500 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kg.png" alt="KG" loading="lazy"><span class="city">Бишкек — Жалал-Абад</span><span class="duration">55 минут</span><span class="price">4 300 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kg.png" alt="KG" loading="lazy"><span class="city">Бишкек — Каракол</span><span class="duration">50 минут</span><span class="price">3 900 с</span></div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+          <h5 class="mb-3"><i class="bi bi-globe2 me-2 text-primary"></i>Международные направления</h5>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/tr.png" alt="TR" loading="lazy"><span class="city">Бишкек — Стамбул</span><span class="duration">5 ч 45 м</span><span class="price">28 700 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/ae.png" alt="AE" loading="lazy"><span class="city">Бишкек — Дубай</span><span class="duration">4 ч 45 м</span><span class="price">31 200 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/cn.png" alt="CN" loading="lazy"><span class="city">Бишкек — Пекин</span><span class="duration">4 ч 30 м</span><span class="price">26 500 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/kr.png" alt="KR" loading="lazy"><span class="city">Бишкек — Сеул</span><span class="duration">6 ч 35 м</span><span class="price">35 400 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/th.png" alt="TH" loading="lazy"><span class="city">Бишкек — Бангкок</span><span class="duration">5 ч 30 м</span><span class="price">38 900 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/gb.png" alt="GB" loading="lazy"><span class="city">Бишкек — Лондон</span><span class="duration">7 ч 45 м</span><span class="price">52 400 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/jp.png" alt="JP" loading="lazy"><span class="city">Бишкек — Токио</span><span class="duration">8 ч 15 м</span><span class="price">47 600 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/fr.png" alt="FR" loading="lazy"><span class="city">Бишкек — Париж</span><span class="duration">7 ч 25 м</span><span class="price">49 800 с</span></div>
+          <div class="route-line"><img class="flag-img" src="https://flagcdn.com/w40/in.png" alt="IN" loading="lazy"><span class="city">Бишкек — Дели</span><span class="duration">3 ч 30 м</span><span class="price">24 800 с</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Команда -->
+  <section style="background: linear-gradient(180deg, var(--color-bg), #fff);">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">Команда</span>
+        <h2>Кыргызстанцы в небе</h2>
+        <p>Более 850 сотрудников. Пилоты с международными лицензиями, бортпроводники с опытом ведущих авиакомпаний.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&h=400&q=80" alt="Айгерим Бакытова" class="team-photo" loading="lazy">
+            <h5 class="mb-1">Айгерим Бакытова</h5>
+            <small class="text-muted">Генеральный директор</small>
+            <p class="mt-2 mb-0 small">15 лет опыта в авиации, MBA INSEAD</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&h=400&q=80" alt="Чынгыз Мамбетов" class="team-photo" loading="lazy">
+            <h5 class="mb-1">Чынгыз Мамбетов</h5>
+            <small class="text-muted">Командир воздушного судна</small>
+            <p class="mt-2 mb-0 small">12 000 часов налёта на Boeing 737</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&h=400&q=80" alt="Гульназ Турдубекова" class="team-photo" loading="lazy">
+            <h5 class="mb-1">Гульназ Турдубекова</h5>
+            <small class="text-muted">Старший бортпроводник</small>
+            <p class="mt-2 mb-0 small">Подготовка экипажа для VIP-рейсов</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 reveal">
+          <div class="feature-card text-start">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&h=400&q=80" alt="Бакыт Алмазбеков" class="team-photo" loading="lazy">
+            <h5 class="mb-1">Бакыт Алмазбеков</h5>
+            <small class="text-muted">Директор по безопасности</small>
+            <p class="mt-2 mb-0 small">Эксперт ИКАО, аудитор IOSA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container">
+      <div class="reveal" style="background: var(--gradient-flag); border-radius: var(--radius-lg); padding: 4rem 2rem; text-align:center;">
+        <h2 style="color: var(--color-night);">Готовы к путешествию?</h2>
+        <p class="lead" style="color: var(--color-night); opacity: 0.85;">Найдите подходящий рейс и забронируйте билет онлайн за пару минут</p>
+        <a href="index.html#search" class="btn btn-tengri btn-lg mt-3 pulse-btn"><i class="bi bi-ticket-perforated-fill me-2"></i>Найти билет</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="brand-logo mb-3" style="color:#fff;">
+            <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span><span>Tengri<span class="brand-text-accent">Avia</span></span>
+          </div>
+          <p style="color: rgba(255,255,255,0.7);">Национальная авиакомпания Кыргызстана с 2010 года.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p style="color: rgba(255,255,255,0.7);"><i class="bi bi-telephone-fill me-1"></i> +996 (312) 99-00-99 · <i class="bi bi-envelope-fill me-1"></i> info@tengriavia.kg</p>
+          <p style="color: rgba(255,255,255,0.7);"><i class="bi bi-whatsapp me-1"></i> +996 500 412 357</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Tengri Avia. Все права защищены.</div>
+        <div>Лицензия ГА КР № АВ-2025-08</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

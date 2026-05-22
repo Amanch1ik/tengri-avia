@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поиск рейсов — Tengri Avia</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .page-header {
+      background: var(--gradient-hero);
+      color: #fff;
+      padding: 3rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.18;
+    }
+    .page-header h1 { color: #fff; font-size: 2.4rem; position: relative; z-index: 2; }
+    .page-header .sub { color: rgba(255,255,255,0.85); position: relative; z-index: 2; }
+    .filter-panel {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 90px;
+    }
+    .filter-panel h6 { font-size: .95rem; margin: 0 0 .8rem; color: var(--color-night); }
+    .filter-group { padding-bottom: 1.1rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--color-border); }
+    .filter-group:last-child { border: none; }
+    .form-check-label { font-weight: 500; color: var(--color-text); }
+    .price-slider { width: 100%; }
+    .no-results {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .no-results .ns-icon { font-size: 4rem; color: var(--color-sky); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-tengri">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="index.html">
+        <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span>
+        <span>Tengri<span class="brand-text-accent">Avia</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" title="Меню"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="flights.html"><i class="bi bi-search me-1"></i> Рейсы</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html"><i class="bi bi-ticket-perforated me-1"></i> Бронирование</a></li>
+          <li class="nav-item"><a class="nav-link" href="fleet.html"><i class="bi bi-airplane-engines me-1"></i> Наш парк</a></li>
+          <li class="nav-item ms-lg-2"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i> Войти</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-tengri" href="register.html">Регистрация</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="bg-skyscape" aria-hidden="true">
+      <div class="bg-plane bg-plane-1"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-2"><i class="bi bi-airplane-fill"></i></div>
+      <div class="bg-plane bg-plane-3"><i class="bi bi-airplane-fill"></i></div>
+    </div>
+    <div class="container">
+      <h1>Поиск рейсов</h1>
+      <p class="sub">Найди удобный рейс и оформи билет за 2 минуты</p>
+    </div>
+  </header>
+
+  <!-- Компактная форма поиска -->
+  <div class="container" style="margin-top: -1.5rem;">
+    <div class="search-card">
+      <form data-search-form="flights">
+        <div class="row g-3 align-items-end">
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label" for="searchFrom">Откуда</label>
+            <select class="form-select" id="searchFrom" data-cities data-from="flights" data-preselect="FRU"></select>
+          </div>
+          <div class="col-lg-auto d-none d-lg-flex justify-content-center pb-1">
+            <button type="button" class="swap-btn" data-swap="flights" title="Поменять города"><i class="bi bi-arrow-left-right"></i></button>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <label class="form-label" for="searchTo">Куда</label>
+            <select class="form-select" id="searchTo" data-cities data-to="flights"></select>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <label class="form-label" for="searchDate">Дата вылета</label>
+            <input type="date" class="form-control" id="searchDate" data-date="flights">
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <label class="form-label" for="searchPax">Пассажиры</label>
+            <select class="form-select" id="searchPax">
+              <option>1 взрослый</option>
+              <option>2 взрослых</option>
+              <option>3 взрослых</option>
+              <option>2 взр + 1 реб</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-12 d-grid">
+            <button type="submit" class="btn btn-tengri"><i class="bi bi-search me-2"></i>Обновить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section style="padding: 3rem 0;">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Боковые фильтры -->
+        <div class="col-lg-3">
+          <div class="filter-panel">
+            <div class="filter-group">
+              <h6><i class="bi bi-star-fill text-warning me-1"></i> Класс обслуживания</h6>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="cls-econom" data-filter-cls value="Эконом" checked>
+                <label class="form-check-label" for="cls-econom">Эконом</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="cls-biz" data-filter-cls value="Бизнес" checked>
+                <label class="form-check-label" for="cls-biz">Бизнес</label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h6><i class="bi bi-clock me-1"></i> Время вылета</h6>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="t-morning" data-filter-time value="morning" checked>
+                <label class="form-check-label" for="t-morning"><i class="bi bi-sunrise text-warning"></i> Утро (06:00–11:59)</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="t-day" data-filter-time value="day" checked>
+                <label class="form-check-label" for="t-day"><i class="bi bi-sun-fill text-warning"></i> День (12:00–17:59)</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="t-evening" data-filter-time value="evening" checked>
+                <label class="form-check-label" for="t-evening"><i class="bi bi-sunset-fill text-warning"></i> Вечер (18:00–22:59)</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="t-night" data-filter-time value="night" checked>
+                <label class="form-check-label" for="t-night"><i class="bi bi-moon-stars-fill"></i> Ночь (23:00–05:59)</label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h6><i class="bi bi-cash-stack me-1"></i> Максимальная цена: <span id="priceLabel" style="color: var(--color-primary);">35 000 сом</span></h6>
+              <input type="range" class="form-range price-slider" id="priceMax" min="3000" max="35000" step="500" value="35000">
+            </div>
+
+            <div class="filter-group">
+              <h6><i class="bi bi-sort-down me-1"></i> Сортировка</h6>
+              <select class="form-select form-select-sm" id="sortBy">
+                <option value="price-asc">Сначала дешёвые</option>
+                <option value="price-desc">Сначала дорогие</option>
+                <option value="time-asc">По времени вылета</option>
+                <option value="duration">По длительности</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outline-night w-100" id="resetFilters"><i class="bi bi-arrow-counterclockwise me-1"></i> Сбросить фильтры</button>
+          </div>
+        </div>
+
+        <!-- Список рейсов -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 id="resultTitle" style="margin:0;">Загрузка…</h4>
+            <span class="text-muted" id="resultCount"></span>
+          </div>
+          <div id="flightsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="brand-logo mb-3" style="color:#fff;">
+            <span class="brand-icon"><i class="bi bi-airplane-fill"></i></span><span>Tengri<span class="brand-text-accent">Avia</span></span>
+          </div>
+          <p style="color: rgba(255,255,255,0.7);">Национальная авиакомпания Кыргызстана с 2010 года.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p style="color: rgba(255,255,255,0.7);"><i class="bi bi-telephone-fill me-1"></i> +996 (312) 99-00-99 · <i class="bi bi-envelope-fill me-1"></i> info@tengriavia.kg</p>
+          <p style="color: rgba(255,255,255,0.7);"><i class="bi bi-whatsapp me-1"></i> +996 500 412 357</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Tengri Avia. Все права защищены.</div>
+        <div>Лицензия ГА КР № АВ-2025-08</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    /* ===== Логика страницы поиска рейсов ===== */
+    const params = new URLSearchParams(window.location.search);
+    const initFrom = params.get('from') || 'FRU';
+    const initTo = params.get('to') || '';
+    const initDate = params.get('date') || '';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const fromSel = document.querySelector('[data-from="flights"]');
+      const toSel = document.querySelector('[data-to="flights"]');
+      const dateInp = document.querySelector('[data-date="flights"]');
+      if (initFrom) fromSel.value = initFrom;
+      if (initTo) toSel.value = initTo;
+      if (initDate) dateInp.value = initDate;
+
+      renderFlights();
+
+      ['change', 'input'].forEach(ev => {
+        document.querySelectorAll('[data-filter-cls],[data-filter-time],#priceMax,#sortBy,#searchFrom,#searchTo').forEach(el => {
+          el.addEventListener(ev, () => renderFlights());
+        });
+      });
+
+      document.getElementById('priceMax').addEventListener('input', e => {
+        document.getElementById('priceLabel').textContent = parseInt(e.target.value).toLocaleString('ru-RU') + ' сом';
+      });
+
+      document.getElementById('resetFilters').addEventListener('click', () => {
+        document.querySelectorAll('[data-filter-cls],[data-filter-time]').forEach(c => c.checked = true);
+        document.getElementById('priceMax').value = 35000;
+        document.getElementById('priceLabel').textContent = '35 000 сом';
+        document.getElementById('sortBy').value = 'price-asc';
+        renderFlights();
+      });
+    });
+
+    function getTimeBucket(timeStr) {
+      const h = parseInt(timeStr.split(':')[0], 10);
+      if (h >= 6 && h < 12) return 'morning';
+      if (h >= 12 && h < 18) return 'day';
+      if (h >= 18 && h < 23) return 'evening';
+      return 'night';
+    }
+
+    function renderFlights() {
+      const from = document.querySelector('[data-from="flights"]').value;
+      const to = document.querySelector('[data-to="flights"]').value;
+      const classes = Array.from(document.querySelectorAll('[data-filter-cls]:checked')).map(c => c.value);
+      const times = Array.from(document.querySelectorAll('[data-filter-time]:checked')).map(c => c.value);
+      const maxPrice = parseInt(document.getElementById('priceMax').value, 10);
+      const sort = document.getElementById('sortBy').value;
+
+      let list = FLIGHTS.filter(f => {
+        if (from && f.from !== from) return false;
+        if (to && f.to !== to) return false;
+        if (!classes.includes(f.cls)) return false;
+        if (!times.includes(getTimeBucket(f.depart))) return false;
+        if (f.price > maxPrice) return false;
+        return true;
+      });
+
+      const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+      const durMin = d => {
+        let m = 0;
+        const h = d.match(/(\d+)ч/); if (h) m += +h[1]*60;
+        const mm = d.match(/(\d+)м/); if (mm) m += +mm[1];
+        return m;
+      };
+
+      list.sort((a,b) => {
+        switch (sort) {
+          case 'price-desc': return b.price - a.price;
+          case 'time-asc': return toMin(a.depart) - toMin(b.depart);
+          case 'duration': return durMin(a.duration) - durMin(b.duration);
+          default: return a.price - b.price;
+        }
+      });
+
+      const title = document.getElementById('resultTitle');
+      const count = document.getElementById('resultCount');
+      const container = document.getElementById('flightsList');
+
+      if (from && to) {
+        title.innerHTML = `${getCity(from)} <i class="bi bi-airplane-fill text-primary mx-2"></i> ${getCity(to)}`;
+      } else {
+        title.textContent = 'Все доступные рейсы';
+      }
+      count.textContent = `Найдено: ${list.length}`;
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="no-results">
+            <div class="ns-icon"><i class="bi bi-emoji-frown"></i></div>
+            <h4 class="mt-3">Рейсы не найдены</h4>
+            <p class="text-muted">Попробуйте изменить параметры поиска или сбросить фильтры</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((f, idx) => `
+        <div class="flight-card reveal show" style="animation-delay:${idx*60}ms;">
+          <div class="row align-items-center g-3">
+            <div class="col-md-1 col-3">
+              <div class="airline-logo"><i class="bi bi-airplane-fill"></i></div>
+            </div>
+            <div class="col-md-2 col-9">
+              <div style="font-weight:700; color: var(--color-night);">${f.id}</div>
+              <small class="text-muted">${f.aircraft}</small>
+              <div class="mt-1"><span class="flight-class-badge">${f.cls}</span></div>
+            </div>
+            <div class="col-md-5 col-12">
+              <div class="flight-route">
+                <div>
+                  <div class="city">${f.depart}</div>
+                  <div class="time">${getCity(f.from)} (${f.from})</div>
+                </div>
+                <div class="duration">
+                  <span class="plane-icon"><i class="bi bi-airplane-fill"></i></span>
+                  <div>${f.duration}</div>
+                  <small style="position:relative; z-index:1; background:#fff; padding: 0 .4rem;">${f.direct ? 'прямой' : 'с пересадкой'}</small>
+                </div>
+                <div class="text-end">
+                  <div class="city">${f.arrive}</div>
+                  <div class="time">${getCity(f.to)} (${f.to})</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-2 col-6 text-md-end">
+              <div class="flight-price">${f.price.toLocaleString('ru-RU')} <small>сом</small></div>
+              <small class="text-muted">за билет</small>
+            </div>
+            <div class="col-md-2 col-6 d-grid">
+              <a href="booking.html?flight=${f.id}" class="btn btn-tengri">Выбрать <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
